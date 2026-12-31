@@ -83,3 +83,17 @@
     // Load your separate section files when the page loads
     loadSection('pages/page2.html', 'page2-placeholder');
     loadSection('pages/rsvp-form.html', 'rsvp-placeholder');
+
+    // Toggle attendee count visibility based on RSVP selection.
+    const attending = document.getElementById("attending");
+    const attendeesGroup = document.getElementById("attendeesGroup");
+    const noOfAttendees = document.getElementById("noOfAttendees");
+    
+    function toggleAttendees() {
+        if (attending.value === "Yes") {
+            attendeesGroup.style.display = "block";
+        } else {
+            attendeesGroup.style.display = "none";
+            noOfAttendees.value = "";
+        }
+    }
