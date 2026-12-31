@@ -35,7 +35,10 @@
     <form id="rsvpForm">
       <div class="form-group">
         <label for="name">Your Full Name</label>
-        <input type="text" id="name" name="name" required placeholder="e.g. Jane Doe">
+        <input type="text" id="name" name="name"
+          pattern="[A-Za-z@\/ ]+"
+          title="Only letters, spaces, @ and / are allowed"
+          required placeholder="e.g. Jane Doe">
       </div>
 
       <div class="form-group">
@@ -49,7 +52,15 @@
 
       <div class="form-group">
         <label for="noOfAttendees">No Of Attendees</label>
-        <input type="integer" id="noOfAttendees" name="noOfAttendees" placeholder="Optional">
+        <select id="noOfAttendees" name="noOfAttendees">
+          <option value="">-- Please Select --</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+        </select>
       </div>
 
       <button type="submit" id="submitBtn">Send RSVP</button>
