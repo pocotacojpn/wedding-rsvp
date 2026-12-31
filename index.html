@@ -20,6 +20,11 @@
     <span id="musicText">Play Music</span>
   </div>
 
+  <!-- Looping background video -->
+  <video autoplay muted loop playsinline id="bg-video">
+    <source src="https://www.pexels.com/download/video/38359910/" type="video/mp4">
+  </video>
+
   <!-- Hidden Audio Element linked to GitHub Raw File -->
   <audio id="bgMusic" autoplay loop>
     <source src="https://raw.githubusercontent.com/pocotacojpn/wedding-rsvp/refs/heads/main/wedding_1.mp3" type="audio/mp3">
@@ -37,6 +42,7 @@
         <label for="name">Your Full Name</label>
         <input type="text" id="name" name="name"
           pattern="[A-Za-z@\/ ]+"
+          autocomplete="off"
           title="Only letters, spaces, @ and / are allowed"
           required placeholder="e.g. Jane Doe">
       </div>
