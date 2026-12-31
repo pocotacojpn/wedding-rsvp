@@ -97,3 +97,5 @@
             noOfAttendees.value = "";
         }
     }
+    attending.addEventListener("change", toggleAttendees);
+    toggleAttendees();
