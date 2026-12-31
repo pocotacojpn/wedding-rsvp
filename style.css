@@ -2,17 +2,19 @@ body {
       font-family: 'Georgia', serif;
       background-color: #f9f6f0;
       color: #333;
-      display: flex;
+      flex-direction: column;
       justify-content: center;
+      align-items: center;
       padding: 40px 20px;
     }
     .container {
       background: #ffffff;
       padding: 30px 40px;
       border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      box-shadow: none;
       max-width: 450px;
       width: 100%;
+      background-color: rgb(0 0 0 / 5%);
     }
     h1 {
       text-align: center;
@@ -59,6 +61,7 @@ body {
       text-align: center;
       font-weight: bold;
     }
+
     /* Floating Music Button Styling */
     #musicPlayer {
       position: fixed;
@@ -80,4 +83,53 @@ body {
     }
     #musicPlayer:hover {
       background: #f0ede6;
+    }
+
+    /* Photo background css */
+    #bg-image {
+      position: fixed;
+    
+      top: 0;
+      right: 0;
+    
+      width: 100%;
+      height: 100%;
+    
+      z-index: -10;
+    
+      animation-name: kenburns-top;
+      animation-duration: 2s;
+      animation-iteration-count: infinite;
+    }
+    @-webkit-keyframes kenburns-top {
+      0% {
+        -webkit-transform: scale(1) translateY(0);
+        transform: scale(1) translateY(0);
+        -webkit-transform-origin: 50% 16%;
+        transform-origin: 50% 16%;
+      }
+      100% {
+        -webkit-transform: scale(1.25) translateY(-15px);
+        transform: scale(1.25) translateY(-15px);
+        -webkit-transform-origin: top;
+        transform-origin: top;
+      }
+    }
+    
+    /* Video background css */
+    #bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    }
+    .content {
+    position: relative;
+    z-index: 1;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
     }
