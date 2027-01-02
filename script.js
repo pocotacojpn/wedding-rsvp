@@ -31,7 +31,7 @@
     enterButton.addEventListener("click", function() {
         // Play background music when button is clicked
         bgMusic.volume = 0.8;       // Maximum volume (70%)
-        bgMusic.currentTime = 0;   // Start playing at 0 second(s)
+        bgMusic.currentTime = 1;   // Start playing at 1 second(s)
         bgMusic.play().catch(function(error) {
             console.log("Audio playback failed:", error);
         });
