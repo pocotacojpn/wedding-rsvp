@@ -202,3 +202,55 @@ body {
       opacity: 1;
       visibility: visible;
 }
+
+/* Smooth transition between RSVP form and thank-you message */
+    #rsvpFormContainer {
+        opacity: 1;
+        transition: opacity 0.8s ease;
+    }
+    
+    /* Fade out RSVP form */
+    #rsvpFormContainer.fade-out {
+        opacity: 0;
+        pointer-events: none;
+    }
+    
+    /* Thank-you message */
+    #thankYouMessage {
+        text-align: center;
+        padding: 50px 20px;
+        color: #5c4033;
+    }
+    
+    /* Thank-you heading */
+    #thankYouMessage h1 {
+        font-family: Georgia, serif;
+        font-size: 36px;
+        color: #8b7355;
+        margin-bottom: 20px;
+    }
+    
+    /* Thank-you text */
+    #thankYouMessage p {
+        font-family: Georgia, serif;
+        font-size: 20px;
+        font-style: italic;
+        line-height: 1.8;
+    }
+    
+    /* Fade-in animation */
+    #thankYouMessage.show {
+        animation: fadeIn 1s ease forwards;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+    
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
