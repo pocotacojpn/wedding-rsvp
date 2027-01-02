@@ -10,15 +10,11 @@
 </head>
   
 <body>
-
-  <!--  Placeholders for external files -->
-    <div id="page2-placeholder"></div>
-  
-  <!-- Floating Music Toggle Button -->
+  <!-- Floating Music Toggle Button
   <div id="musicPlayer">
     <span id="playIcon">🎵</span>
     <span id="musicText">Play Music</span>
-  </div>
+  </div> -->
 
   <!-- Looping background video -->
   <video autoplay muted loop playsinline id="bg-video">
@@ -28,11 +24,17 @@
   <!-- Hidden Audio Element linked to GitHub Raw File -->
   <audio id="bgMusic" autoplay loop>
     <source src="https://raw.githubusercontent.com/pocotacojpn/wedding-rsvp/refs/heads/main/wedding_1.mp3" type="audio/mp3">
-    Your browser does not support the audio element.
   </audio>
 
-  <!-- ================================RSVP FORM START================================ -->
-  
+  <div id="welcomeScreen">
+    <button id="enterButton" type="button">Enter Website</button>
+  </div>
+
+  <main id="mainContent">
+    <!--  Placeholders for external files -->
+    <div id="page2-placeholder"></div>
+
+    <!-- ================================RSVP FORM START================================ -->
   <div class="container">
     <h1>Celebration of Love</h1>
     <p class="subtitle">Please RSVP by filling out the form below</p>
@@ -75,6 +77,7 @@
     <div id="statusMessage"></div>
   </div>
   <!-- ================================RSVP FORM END================================ -->
+  </main>
 
   
   <!-- ===================EXTERNAL JAVASCRIPT (SCRIPT)======================= -->
