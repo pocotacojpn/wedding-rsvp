@@ -65,7 +65,7 @@
                 <p>With Love, ♡</p>`;
         } else {
             thankYouMessage.innerHTML = `
-                <h1>Thank You for Letting Us Know ♡</h1>
+                <h1>Thank You for Letting Us Know.</h1>
                 <p>We're sorry you won't be able to join us, but we truly appreciate your response.</p>
                 <p>You'll be in our hearts as we celebrate our special day.</p>
                 <p>With Love, ♡</p>`;
