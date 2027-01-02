@@ -1,25 +1,56 @@
 // Music Player Logic
-    const musicPlayer = document.getElementById('musicPlayer');
-    const bgMusic = document.getElementById('bgMusic');
-    const musicText = document.getElementById('musicText');
-    const playIcon = document.getElementById('playIcon');
-    let isPlaying = false;
+    // const musicPlayer = document.getElementById('musicPlayer');
+    // const bgMusic = document.getElementById('bgMusic');
+    // const musicText = document.getElementById('musicText');
+    // const playIcon = document.getElementById('playIcon');
+    // let isPlaying = false;
 
-    musicPlayer.addEventListener('click', function() {
-      if (!isPlaying) {
-        bgMusic.play().then(() => {
-          isPlaying = true;
-          musicText.innerText = "Pause Music";
-          playIcon.innerText = "⏸️";
-        }).catch(error => {
-          console.log("Playback blocked:", error);
+    // musicPlayer.addEventListener('click', function() {
+    //   if (!isPlaying) {
+    //     bgMusic.play().then(() => {
+    //       isPlaying = true;
+    //       musicText.innerText = "Pause Music";
+    //       playIcon.innerText = "⏸️";
+    //     }).catch(error => {
+    //       console.log("Playback blocked:", error);
+    //     });
+    //   } else {
+    //     bgMusic.pause();
+    //     isPlaying = false;
+    //     musicText.innerText = "Play Music";
+    //     playIcon.innerText = "🎵";
+    //   }
+    // });
+
+    // Fade out the welcome screen and reveal the main content and play audio
+    const enterButton = document.getElementById("enterButton");
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const mainContent = document.getElementById("mainContent");
+    const bgMusic = document.getElementById("bgMusic");
+    
+    enterButton.addEventListener("click", function() {
+        // Play background music when button is clicked
+        bgMusic.volume = 0.7;       // Maximum volume (70%)
+        bgMusic.currentTime = 3;   // Start playing at 3 seconds
+        bgMusic.play().catch(function(error) {
+            console.log("Audio playback failed:", error);
         });
-      } else {
-        bgMusic.pause();
-        isPlaying = false;
-        musicText.innerText = "Play Music";
-        playIcon.innerText = "🎵";
-      }
+        
+        // Fade out button
+        enterButton.classList.add("fade-out");
+    
+        // Fade out welcome screen after button animation
+        setTimeout(function() {
+            welcomeScreen.classList.add("fade-out");
+    
+            // Fade in main content
+            mainContent.classList.add("show");
+    
+            // Remove welcome screen after animation
+            setTimeout(function() {
+                welcomeScreen.style.display = "none";
+            }, 1000);
+        }, 800);
     });
     
     // REPLACE THIS WITH YOUR DEPLOYED GOOGLE APPS SCRIPT URL
