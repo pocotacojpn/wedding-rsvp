@@ -220,6 +220,8 @@ body {
         text-align: center;
         padding: 50px 20px;
         color: #5c4033;
+        background: rgba(255, 255, 255, 0.65);
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
     }
     
     /* Thank-you heading */
