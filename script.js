@@ -95,10 +95,16 @@
       submitBtn.innerText = "Sending...";
       statusMessage.innerText = "";
 
+      const attending = document.getElementById('attending').value;
+      let noOfAttendees = document.getElementById('noOfAttendees').value;
+
+      if (attending === "Yes" && noOfAttendees === "") {
+        noOfAttendees = "1";
+      }
       const payload = {
         name: document.getElementById('name').value,
-        attending: document.getElementById('attending').value,
-        noOfAttendees: document.getElementById('noOfAttendees').value
+        attending: attending,
+        noOfAttendees: noOfAttendees
       };
 
       fetch(SCRIPT_URL, {
