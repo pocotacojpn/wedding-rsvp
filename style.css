@@ -136,7 +136,7 @@ body {
       background-position: center;
       background-repeat: no-repeat;
       z-index: -10;
-      background-image: url("https://images.pexels.com/photos/934062/pexels-photo-934062.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940");
+      background-image: url("https://images.pexels.com/photos/15728008/pexels-photo-15728008.jpeg");
       animation: gerak-gerak 2s ease-in-out infinite alternate;
 }
 @-webkit-keyframes gerak-gerak {
