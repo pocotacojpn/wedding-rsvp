@@ -52,6 +52,34 @@
             }, 1000);
         }, 800);
     });
+
+    // Hide RSVP form and display wedding thank-you message
+    const formContainer = document.getElementById('rsvpFormContainer');
+    const thankYouMessage = document.getElementById('thankYouMessage');
+    function showThankYouMessage(payload) {
+        if (payload.attending === "Yes") {
+            thankYouMessage.innerHTML = `
+                <h1>Thank You! ♡</h1>
+                <p>We can't wait to see you there and celebrate our special day together!</p>
+                <p>Your presence will make our celebration even more meaningful.</p>
+                <p>With Love, ♡</p>`;
+        } else {
+            thankYouMessage.innerHTML = `
+                <h1>Thank You for Letting Us Know ♡</h1>
+                <p>We're sorry you won't be able to join us, but we truly appreciate your response.</p>
+                <p>You'll be in our hearts as we celebrate our special day.</p>
+                <p>With Love, ♡</p>`;
+        }
+        // Fade out RSVP form
+        formContainer.classList.add("fade-out");
+    
+        // Hide form and reveal thank-you message
+        setTimeout(function() {
+            formContainer.style.display = "none";
+            thankYouMessage.style.display = "block";
+            thankYouMessage.classList.add("show");
+        }, 800);
+    }
     
     // REPLACE THIS WITH YOUR DEPLOYED GOOGLE APPS SCRIPT URL
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwuaxJir8ML0VCe-LEHDy2SxWCwOiFinlWRlNmdJS4abibpNTKrv1esqr_jHy5rIAdT/exec";
@@ -85,6 +113,7 @@
         statusMessage.style.color = "green";
         statusMessage.innerText = "Thank you! Your RSVP has been received.";
         form.reset();
+        showThankYouMessage(payload);
       })
       .catch(error => {
         statusMessage.style.color = "red";
