@@ -85,37 +85,6 @@ body {
     #musicPlayer:hover {
       background: #f0ede6;
     }
-
-    /* Photo background css */
-    #bg-image {
-      position: fixed;
-    
-      top: 0;
-      right: 0;
-    
-      width: 100%;
-      height: 100%;
-    
-      z-index: -10;
-    
-      animation-name: kenburns-top;
-      animation-duration: 2s;
-      animation-iteration-count: infinite;
-    }
-    @-webkit-keyframes kenburns-top {
-      0% {
-        -webkit-transform: scale(1) translateY(0);
-        transform: scale(1) translateY(0);
-        -webkit-transform-origin: 50% 16%;
-        transform-origin: 50% 16%;
-      }
-      100% {
-        -webkit-transform: scale(1.25) translateY(-15px);
-        transform: scale(1.25) translateY(-15px);
-        -webkit-transform-origin: top;
-        transform-origin: top;
-      }
-    }
     
     /* Video background css */
     #bg-video {
@@ -141,3 +110,84 @@ body {
     textarea {
         font-size: 16px;
     }
+
+/* Full-screen welcome page */
+#welcomeScreen {
+      position: fixed;
+      inset: 0;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: #1c1c1c;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 1s ease;
+}
+#welcomeScreen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -10;
+      background-image: url("https://images.pexels.com/photos/934062/pexels-photo-934062.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940");
+      animation: gerak-gerak 2s ease-in-out infinite alternate;
+}
+@-webkit-keyframes gerak-gerak {
+      0% {
+      -webkit-transform: scale(1) translateY(0);
+      transform: scale(1) translateY(0);
+      -webkit-transform-origin: 50% 16%;
+      transform-origin: 50% 16%;
+      }
+      100% {
+      -webkit-transform: scale(1.25) translateY(-15px);
+      transform: scale(1.25) translateY(-15px);
+      -webkit-transform-origin: top;
+      transform-origin: top;
+      }
+}
+/* Welcome button */
+#enterButton {
+      padding: 18px 45px;
+      font-size: 18px;
+      color: white;
+      background: transparent;
+      border: 2px solid white;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+}
+#enterButton:hover {
+      background: white;
+      color: black;
+}
+/* Button fade-out animation */
+#enterButton.fade-out {
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+}
+/* Welcome screen fade-out */
+#welcomeScreen.fade-out {
+      opacity: 0;
+      pointer-events: none;
+}
+/* Main content initially hidden */
+#mainContent {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s ease;
+      padding: 40px 20px;
+      text-align: center;
+}
+/* Main content fade-in */
+#mainContent.show {
+      opacity: 1;
+      visibility: visible;
+}
