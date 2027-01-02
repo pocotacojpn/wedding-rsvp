@@ -30,6 +30,7 @@ body {
     }
     .form-group {
       margin-bottom: 18px;
+      text-align: left;
     }
     label {
       display: block;
@@ -189,7 +190,10 @@ body {
       opacity: 0;
       visibility: hidden;
       transition: opacity 1s ease;
-      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
 }
 /* Main content fade-in */
